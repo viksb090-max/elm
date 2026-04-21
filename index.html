@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elemental Remedies — Integrative Medicine & Wellness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --forest: #1c5c47;
+      --forest-dark: #143d2f;
+      --forest-light: #2a7a5e;
+      --gold: #b8954a;
+      --gold-light: #d4aa6a;
+      --cream: #f7f4ef;
+      --cream-dark: #ede9e0;
+      --text: #2c2c2c;
+      --text-muted: #6b6b6b;
+      --white: #ffffff;
+      --radius: 14px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.07);
+      --shadow-lg: 0 16px 56px rgba(0,0,0,0.13);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--white); line-height: 1.6; overflow-x: hidden; }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-32px);
+      transition: opacity 0.75s cubic-bezier(0.16,1,0.3,1), transform 0.75s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(32px);
+      transition: opacity 0.75s cubic-bezier(0.16,1,0.3,1), transform 0.75s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(28,92,71,0.08);
+      padding: 0 6%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px;
+      transition: box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow: 0 2px 24px rgba(0,0,0,0.08); }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--forest); font-weight: 700; text-decoration: none; letter-spacing: -0.3px; }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--text); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--forest); }
+    .nav-cta { background: var(--forest); color: var(--white) !important; padding: 0.55rem 1.4rem; border-radius: 50px; transition: background 0.2s !important; }
+    .nav-cta:hover { background: var(--forest-dark) !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: 0.3s; }
+
+    /* ── HERO — full-screen food photo ── */
+    #hero {
+      min-height: 100vh;
+      background: url('images/food-hero.jpg') center 40% / cover no-repeat;
+      background-attachment: fixed;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      text-align: center;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, rgba(20,61,47,0.72) 0%, rgba(20,61,47,0.55) 45%, rgba(10,30,24,0.75) 100%);
+    }
+
+    .hero-center {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; align-items: center;
+      padding: 120px 6% 100px;
+      max-width: 820px;
+    }
+    .hero-logo-symbol {
+      height: 68px; width: auto;
+      margin-bottom: 1.6rem;
+      filter: brightness(0) invert(1);
+      opacity: 0.88;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(184,149,74,0.18);
+      border: 1px solid rgba(184,149,74,0.4);
+      color: var(--gold-light);
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase;
+      padding: 0.4rem 1.1rem; border-radius: 50px; margin-bottom: 1.8rem;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.2rem, 7vw, 6rem);
+      color: var(--white); line-height: 1.05; margin-bottom: 0.6rem;
+      font-weight: 700; letter-spacing: -1px;
+    }
+    .hero-title em { font-style: italic; font-weight: 400; color: var(--cream); }
+    .hero-name {
+      font-size: 1rem; color: rgba(255,255,255,0.72);
+      font-weight: 400; letter-spacing: 2px;
+      text-transform: uppercase; margin-bottom: 1.6rem;
+    }
+    .hero-divider {
+      width: 56px; height: 2px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 0 auto 1.6rem;
+    }
+    .hero-subtitle {
+      color: rgba(255,255,255,0.75); font-size: 1.05rem;
+      line-height: 1.78; margin-bottom: 2.4rem; font-weight: 300; max-width: 560px;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .btn-primary {
+      background: var(--gold); color: var(--white);
+      padding: 0.88rem 2.1rem; border-radius: 50px;
+      text-decoration: none; font-weight: 600; font-size: 0.92rem;
+      transition: background 0.22s, transform 0.22s, box-shadow 0.22s;
+      display: inline-block; box-shadow: 0 4px 20px rgba(184,149,74,0.35);
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(184,149,74,0.45); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.42); color: var(--white);
+      padding: 0.88rem 2.1rem; border-radius: 50px;
+      text-decoration: none; font-weight: 500; font-size: 0.92rem;
+      transition: border-color 0.22s, background 0.22s; display: inline-block;
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.8); background: rgba(255,255,255,0.07); }
+
+    /* Scroll indicator */
+    .hero-scroll {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.35rem;
+      color: rgba(255,255,255,0.45); font-size: 0.68rem;
+      letter-spacing: 1.5px; text-transform: uppercase; z-index: 1;
+      animation: heroScrollBounce 2.2s ease-in-out infinite;
+    }
+    .hero-scroll svg { width: 22px; height: 22px; stroke: rgba(255,255,255,0.45); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    @keyframes heroScrollBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(7px); }
+    }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 96px 6%; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-tag { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2.2px; color: var(--forest); margin-bottom: 0.7rem; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 3vw, 2.8rem); font-weight: 700; line-height: 1.25; color: var(--text); margin-bottom: 1rem; }
+    .section-desc { color: var(--text-muted); font-size: 1.03rem; line-height: 1.78; max-width: 620px; }
+
+    /* ── TRUST BAR ── */
+    #trust-bar {
+      background: var(--forest-dark);
+      padding: 0;
+    }
+    .trust-bar-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: stretch;
+      overflow: hidden;
+    }
+    .trust-item {
+      flex: 1; display: flex; align-items: center; justify-content: center; gap: 0.85rem;
+      padding: 1.4rem 1.5rem;
+      border-right: 1px solid rgba(255,255,255,0.07);
+      transition: background 0.2s;
+    }
+    .trust-item:last-child { border-right: none; }
+    .trust-item:hover { background: rgba(255,255,255,0.04); }
+    .trust-item-icon { font-size: 1.3rem; }
+    .trust-item-text { font-size: 0.83rem; color: rgba(255,255,255,0.7); font-weight: 500; }
+    .trust-item-text strong { color: var(--gold-light); display: block; font-size: 0.78rem; margin-bottom: 0.1rem; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--cream); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+
+    /* Photo with decorative treatment */
+    .about-photo { position: relative; }
+    .about-photo-bg {
+      position: absolute;
+      top: -16px; left: -16px;
+      width: calc(100% - 48px); height: calc(100% - 16px);
+      background: var(--forest);
+      border-radius: 20px;
+      opacity: 0.12;
+    }
+    .about-gold-line {
+      position: absolute;
+      top: -16px; right: 32px;
+      width: 3px; height: 80px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      border-radius: 2px;
+    }
+    .about-photo-frame {
+      position: relative;
+      border-radius: 20px; overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .about-photo-frame img { width: 100%; display: block; }
+
+    /* Credential strip below photo */
+    .about-photo-strip {
+      position: absolute; bottom: -20px; left: 16px; right: 16px;
+      background: var(--white);
+      border-radius: 12px;
+      padding: 0.9rem 1.2rem;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+      display: flex; align-items: center; gap: 0.9rem;
+    }
+    .strip-dot {
+      width: 36px; height: 36px; min-width: 36px;
+      background: linear-gradient(135deg, var(--forest), var(--forest-light));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .strip-dot svg { width: 18px; height: 18px; stroke: white; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .strip-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .strip-value { font-size: 0.9rem; font-weight: 600; color: var(--text); }
+
+    .about-content { padding-bottom: 28px; }
+    .about-bio { color: var(--text-muted); font-size: 0.97rem; line-height: 1.82; margin-bottom: 1.4rem; }
+    .credentials-list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 2rem; }
+    .credentials-list li {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      font-size: 0.91rem; color: var(--text);
+    }
+    .credentials-list li::before {
+      content: '';
+      display: inline-block; width: 18px; height: 18px; min-width: 18px;
+      background: var(--forest);
+      border-radius: 50%;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+      background-size: 11px; background-repeat: no-repeat; background-position: center;
+      margin-top: 2px;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--white); }
+    .services-header { text-align: center; margin-bottom: 3.5rem; }
+    .services-header .section-desc { margin: 0 auto; }
+    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; }
+
+    .service-card {
+      background: var(--cream);
+      border-radius: 18px;
+      padding: 2rem 1.6rem 1.8rem;
+      transition: transform 0.3s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s;
+      position: relative; overflow: hidden; cursor: default;
+      border: 1.5px solid transparent;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 60px rgba(28,92,71,0.13);
+      border-color: rgba(28,92,71,0.12);
+      background: var(--white);
+    }
+    /* Colored top bar per card */
+    .service-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      border-radius: 18px 18px 0 0;
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:nth-child(1)::before { background: linear-gradient(90deg, #1c5c47, #2a7a5e); }
+    .service-card:nth-child(2)::before { background: linear-gradient(90deg, #b8954a, #d4aa6a); }
+    .service-card:nth-child(3)::before { background: linear-gradient(90deg, #2a7a5e, #4aad8a); }
+    .service-card:nth-child(4)::before { background: linear-gradient(90deg, #8a6b2a, #b8954a); }
+
+    /* Service number */
+    .service-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem; font-weight: 700; line-height: 1;
+      color: rgba(28,92,71,0.07);
+      position: absolute; top: 1rem; right: 1.2rem;
+      transition: color 0.3s;
+    }
+    .service-card:hover .service-num { color: rgba(28,92,71,0.12); }
+
+    .service-icon {
+      width: 50px; height: 50px;
+      background: var(--forest);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.3rem;
+      transition: transform 0.3s, background 0.3s;
+    }
+    .service-card:hover .service-icon { transform: scale(1.08); background: var(--forest-light); }
+    .service-icon svg { width: 24px; height: 24px; stroke: var(--white); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .service-title { font-family: 'Playfair Display', serif; font-size: 1.18rem; font-weight: 600; color: var(--text); margin-bottom: 0.7rem; }
+    .service-desc { font-size: 0.86rem; color: var(--text-muted); line-height: 1.72; margin-bottom: 1.2rem; }
+    .service-link {
+      font-size: 0.8rem; font-weight: 600; color: var(--forest);
+      text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem;
+      letter-spacing: 0.3px; opacity: 0; transform: translateY(4px);
+      transition: opacity 0.25s, transform 0.25s;
+    }
+    .service-card:hover .service-link { opacity: 1; transform: translateY(0); }
+
+    /* ── APPROACH ── */
+    #approach { background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest) 100%); color: var(--white); }
+    #approach .section-title { color: var(--white); }
+    #approach .section-tag { color: var(--gold-light); }
+    .approach-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .approach-desc { color: rgba(255,255,255,0.78); font-size: 1.02rem; line-height: 1.8; margin-bottom: 2rem; }
+    .approach-pillars { display: flex; flex-direction: column; gap: 1.3rem; }
+    .pillar { display: flex; gap: 1.1rem; align-items: flex-start; }
+    .pillar-num { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--gold); min-width: 36px; line-height: 1; }
+    .pillar-text strong { display: block; font-size: 0.95rem; font-weight: 600; color: var(--white); margin-bottom: 0.2rem; }
+    .pillar-text span { font-size: 0.85rem; color: rgba(255,255,255,0.62); line-height: 1.6; }
+    .approach-quote { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-left: 4px solid var(--gold); border-radius: var(--radius); padding: 2.2rem; }
+    .approach-quote blockquote { font-family: 'Playfair Display', serif; font-size: 1.32rem; font-style: italic; color: var(--white); line-height: 1.65; margin-bottom: 1.3rem; }
+    .approach-quote cite { font-size: 0.83rem; color: var(--gold-light); font-style: normal; font-weight: 600; }
+
+    /* ── CONDITIONS — pill tags ── */
+    #conditions { background: var(--cream); }
+    .conditions-header { text-align: center; margin-bottom: 3rem; }
+    .conditions-header .section-desc { margin: 0 auto; }
+
+    /* Category groups */
+    .conditions-categories { display: flex; flex-direction: column; gap: 2rem; }
+    .condition-group-title {
+      font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px;
+      color: var(--forest); margin-bottom: 0.9rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .condition-group-title::after {
+      content: ''; flex: 1; height: 1px; background: rgba(28,92,71,0.15);
+    }
+    .condition-tags { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .condition-tag {
+      background: var(--white);
+      border: 1.5px solid rgba(28,92,71,0.1);
+      color: var(--text);
+      padding: 0.5rem 1.1rem;
+      border-radius: 50px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: default;
+      transition: background 0.22s, border-color 0.22s, color 0.22s, transform 0.22s;
+    }
+    .condition-tag:hover {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { background: var(--white); }
+    .testimonials-header { text-align: center; margin-bottom: 3rem; }
+    .testimonials-header .section-desc { margin: 0 auto; }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .testimonial-card {
+      background: var(--cream); border-radius: 18px; padding: 2rem;
+      position: relative; overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .testimonial-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .testimonial-card::before {
+      content: '\201C';
+      font-family: 'Playfair Display', serif; font-size: 6rem;
+      color: var(--forest); opacity: 0.08;
+      position: absolute; top: 0.2rem; left: 0.8rem; line-height: 1; pointer-events: none;
+    }
+    .stars { display: flex; gap: 3px; margin-bottom: 1rem; }
+    .stars span { color: var(--gold); font-size: 0.88rem; }
+    .testimonial-text { font-size: 0.91rem; color: var(--text); line-height: 1.75; margin-bottom: 1.4rem; font-style: italic; }
+    .testimonial-author { font-weight: 600; font-size: 0.88rem; color: var(--forest); }
+    .testimonial-detail { font-size: 0.79rem; color: var(--text-muted); }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--cream); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 4rem; align-items: start; }
+    .contact-desc { color: var(--text-muted); font-size: 0.97rem; line-height: 1.75; margin-bottom: 2rem; }
+    .contact-items { display: flex; flex-direction: column; gap: 1.2rem; }
+    .contact-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .contact-item-icon {
+      width: 44px; height: 44px; min-width: 44px;
+      background: var(--forest); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .contact-item-icon svg { width: 20px; height: 20px; stroke: var(--white); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .contact-item-label { font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); font-weight: 600; }
+    .contact-item-value { font-size: 0.95rem; font-weight: 500; color: var(--text); margin-top: 0.15rem; line-height: 1.5; }
+
+    .contact-form { background: var(--white); border-radius: 18px; padding: 2.5rem; box-shadow: var(--shadow); }
+    .form-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 600; color: var(--text); margin-bottom: 1.6rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text); margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.4px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 0.78rem 1rem;
+      border: 1.5px solid var(--cream-dark); border-radius: 9px;
+      font-family: 'Inter', sans-serif; font-size: 0.92rem; color: var(--text);
+      background: var(--white); outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--forest); box-shadow: 0 0 0 3px rgba(28,92,71,0.08);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-submit {
+      width: 100%; background: var(--forest); color: var(--white); border: none;
+      padding: 0.95rem; border-radius: 50px;
+      font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; transition: background 0.2s, transform 0.2s;
+      margin-top: 0.5rem;
+    }
+    .form-submit:hover { background: var(--forest-dark); transform: translateY(-1px); }
+
+    /* ── FOOD BANNER ── */
+    #food-banner {
+      position: relative;
+      height: 480px;
+      background-image: url('images/food-hero.jpg');
+      background-size: cover;
+      background-position: center 40%;
+      background-attachment: fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    #food-banner::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(20, 61, 47, 0.72) 0%,
+        rgba(28, 92, 71, 0.5) 50%,
+        rgba(20, 61, 47, 0.68) 100%
+      );
+    }
+    .food-banner-content {
+      position: relative; z-index: 1;
+      text-align: center;
+      padding: 0 6%;
+      max-width: 760px;
+    }
+    .food-banner-tag {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 2.5px;
+      text-transform: uppercase; color: var(--gold-light);
+      margin-bottom: 1rem; display: block;
+    }
+    .food-banner-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      color: var(--white); font-weight: 700;
+      line-height: 1.2; margin-bottom: 1.2rem;
+    }
+    .food-banner-title em { font-style: italic; color: var(--gold-light); }
+    .food-banner-desc {
+      font-size: 1.05rem; color: rgba(255,255,255,0.82);
+      line-height: 1.75; font-weight: 300;
+    }
+
+    /* ── NAV LOGO with symbol ── */
+    .nav-logo-wrap {
+      display: flex; align-items: center; gap: 0.5rem;
+      text-decoration: none;
+    }
+    .nav-logo-symbol {
+      height: 36px; width: auto;
+      mix-blend-mode: multiply;
+      opacity: 0.75;
+    }
+
+    /* ── FIVE ELEMENTS STRIP ── */
+    #elements {
+      background: var(--white);
+      padding: 60px 6%;
+      border-top: 1px solid var(--cream-dark);
+      border-bottom: 1px solid var(--cream-dark);
+    }
+    .elements-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .elements-subtitle {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+      font-style: italic;
+      letter-spacing: 0.3px;
+    }
+    .elements-grid {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .element-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 1.6rem 1.4rem;
+      background: var(--cream);
+      border-radius: 16px;
+      flex: 1;
+      min-width: 130px;
+      max-width: 160px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: default;
+      border: 1.5px solid transparent;
+    }
+    .element-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 32px rgba(28,92,71,0.1);
+      border-color: rgba(28,92,71,0.12);
+      background: var(--white);
+    }
+    .element-symbol {
+      font-size: 2rem;
+      line-height: 1;
+    }
+    .element-name-sanskrit {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--forest);
+    }
+    .element-name-en {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+    .element-quality {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* ── FOOTER ── */
+    footer { background: var(--forest-dark); color: rgba(255,255,255,0.65); padding: 3rem 6%; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--white); font-weight: 700; }
+    .footer-logo span { color: var(--gold); }
+    .footer-tagline { font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-top: 0.3rem; }
+    .footer-links { display: flex; gap: 2rem; list-style: none; flex-wrap: wrap; }
+    .footer-links a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.84rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--white); }
+    .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonials-grid { grid-template-columns: 1fr 1fr; }
+      .testimonials-grid .testimonial-card:last-child { display: none; }
+    }
+    @media (max-width: 768px) {
+      .hero-inner { grid-template-columns: 1fr; }
+.about-grid { grid-template-columns: 1fr; }
+      .approach-inner { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .testimonials-grid .testimonial-card:last-child { display: block; }
+      .form-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
+      .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+      .trust-bar-inner { flex-direction: column; }
+      .trust-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo-wrap">
+      <img src="images/logo-symbol.png" alt="" class="nav-logo-symbol" />
+      <span class="nav-logo">Elemental<span> Remedies</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#conditions">Conditions</a></li>
+      <li><a href="#contact" class="nav-cta">Book Appointment</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-center">
+<div class="hero-badge reveal reveal-delay-1">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.86L12 17.77l-6.18 3.23 1.18-6.86L2 9.27l6.91-1.01L12 2z"/></svg>
+        Rooted in the Five Elements · Integrative Medicine
+      </div>
+      <h1 class="hero-title reveal reveal-delay-2">Elemental <em>Remedies</em></h1>
+      <p class="hero-name reveal reveal-delay-2">Dr. Vikram Singh Bhullar, MD</p>
+      <div class="hero-divider reveal reveal-delay-3"></div>
+      <p class="hero-subtitle reveal reveal-delay-3">
+        Blending modern medicine with ancient Ayurvedic wisdom, rehabilitation science, and nutritional therapy to restore your body's natural balance and vitality.
+      </p>
+      <div class="hero-actions reveal reveal-delay-4">
+        <a href="#about" class="btn-primary">Meet Dr. Bhullar</a>
+        <a href="#contact" class="btn-outline">Book a Consultation</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div id="trust-bar">
+    <div class="trust-bar-inner">
+      <div class="trust-item reveal">
+        <div class="trust-item-icon">🎓</div>
+        <div class="trust-item-text"><strong>Qualifications</strong>MBBS · MD · Ayurveda Diploma</div>
+      </div>
+      <div class="trust-item reveal reveal-delay-1">
+        <div class="trust-item-icon">🌿</div>
+        <div class="trust-item-text"><strong>Approach</strong>Evidence-Based Integrative Care</div>
+      </div>
+      <div class="trust-item reveal reveal-delay-2">
+        <div class="trust-item-icon">🌍</div>
+        <div class="trust-item-text"><strong>Consultations</strong>In-Person &amp; Virtual Worldwide</div>
+      </div>
+      <div class="trust-item reveal reveal-delay-3">
+        <div class="trust-item-icon">⭐</div>
+        <div class="trust-item-text"><strong>Rated</strong>5-Star Patient Experience</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-photo reveal-left">
+          <div class="about-photo-bg"></div>
+          <div class="about-gold-line"></div>
+          <div class="about-photo-frame">
+            <img src="images/doctor-formal.png" alt="Dr. Vikram Bhullar — Elemental Remedies" />
+          </div>
+          <div class="about-photo-strip">
+            <div class="strip-dot">
+              <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div>
+              <div class="strip-label">Currently Accepting</div>
+              <div class="strip-value">New Patients</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-content reveal-right">
+          <div class="section-tag">About the Doctor</div>
+          <h2 class="section-title">Dr. Vikram Bhullar —<br/>Whole-Person Healing</h2>
+          <p class="about-bio">
+            With over 15 years of clinical experience, Dr. Vikram Bhullar brings a deeply personalised, evidence-based approach to medicine. Trained in both conventional rehabilitation medicine and classical Ayurveda, he bridges the gap between East and West — offering patients a comprehensive path to lasting wellness.
+          </p>
+          <p class="about-bio">
+            His practice, Elemental Remedies, was founded on a simple belief: true healing happens when we address the body, mind, and spirit together. Every consultation is an opportunity to uncover the root cause of illness — not merely suppress its symptoms.
+          </p>
+          <ul class="credentials-list">
+            <li>MBBS — Bachelor of Medicine & Surgery</li>
+            <li>MD — Rehabilitation Medicine</li>
+            <li>Diploma in Ayurvedic Medicine & Nutrition</li>
+            <li>Certified Integrative Medicine Practitioner</li>
+            <li>Member, British Society of Lifestyle Medicine</li>
+          </ul>
+          <a href="#contact" class="btn-primary" style="background: var(--forest);">Schedule a Consultation</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-inner">
+      <div class="services-header">
+        <div class="section-tag reveal">What We Offer</div>
+        <h2 class="section-title reveal reveal-delay-1">Specialised Areas of Practice</h2>
+        <p class="section-desc reveal reveal-delay-2">Each service draws on multiple disciplines to deliver a truly integrative, patient-centred experience.</p>
+      </div>
+      <div class="services-grid">
+
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-num">01</div>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3 class="service-title">Ayurvedic Medicine</h3>
+          <p class="service-desc">Drawing on 5,000 years of Vedic science, treatments are tailored to your unique constitution (Prakriti) to restore doshic balance through herbs, diet, and lifestyle.</p>
+          <a href="#contact" class="service-link">Learn more →</a>
+        </div>
+
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-num">02</div>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          </div>
+          <h3 class="service-title">Nutrition Therapy</h3>
+          <p class="service-desc">Evidence-based nutritional assessment and personalised meal planning to address chronic conditions, weight management, metabolic health, and energy restoration.</p>
+          <a href="#contact" class="service-link">Learn more →</a>
+        </div>
+
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-num">03</div>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M9 14l2 2 4-4"/></svg>
+          </div>
+          <h3 class="service-title">Rehabilitation Medicine</h3>
+          <p class="service-desc">Comprehensive rehabilitation programmes for musculoskeletal injuries, neurological conditions, post-surgical recovery, and chronic pain management.</p>
+          <a href="#contact" class="service-link">Learn more →</a>
+        </div>
+
+        <div class="service-card reveal reveal-delay-4">
+          <div class="service-num">04</div>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <h3 class="service-title">Health &amp; Wellness</h3>
+          <p class="service-desc">Preventive health assessments, stress management, sleep optimisation, and personalised lifestyle medicine programmes to help you thrive long-term.</p>
+          <a href="#contact" class="service-link">Learn more →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section id="approach">
+    <div class="section-inner">
+      <div class="approach-inner">
+        <div class="reveal-left">
+          <div class="section-tag">My Philosophy</div>
+          <h2 class="section-title">The Integrative Approach</h2>
+          <p class="approach-desc">
+            Integrative medicine isn't about choosing between conventional and alternative — it's about using the best of both worlds. Every patient receives a care plan that considers their full story: genetics, lifestyle, environment, and spirit.
+          </p>
+          <div class="approach-pillars">
+            <div class="pillar">
+              <div class="pillar-num">01</div>
+              <div class="pillar-text">
+                <strong>Root-Cause Analysis</strong>
+                <span>We investigate why illness occurs, not just what to call it.</span>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-num">02</div>
+              <div class="pillar-text">
+                <strong>Personalised Protocols</strong>
+                <span>No two patients are the same — your treatment plan won't be either.</span>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-num">03</div>
+              <div class="pillar-text">
+                <strong>Mind-Body Connection</strong>
+                <span>Mental and emotional wellbeing are inseparable from physical health.</span>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-num">04</div>
+              <div class="pillar-text">
+                <strong>Evidence + Tradition</strong>
+                <span>Modern science validates what ancient healers discovered millennia ago.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal-right">
+          <div class="approach-quote">
+            <blockquote>
+              "The natural healing force within each one of us is the greatest force in getting well. Let food be thy medicine and medicine be thy food."
+            </blockquote>
+            <cite>— Hippocrates, Father of Medicine</cite>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONDITIONS — pill tags grouped by category -->
+  <section id="conditions">
+    <div class="section-inner">
+      <div class="conditions-header">
+        <div class="section-tag reveal">Conditions Treated</div>
+        <h2 class="section-title reveal reveal-delay-1">What We Can Help With</h2>
+        <p class="section-desc reveal reveal-delay-2">From chronic illness to performance optimisation, the practice addresses a wide spectrum of health concerns.</p>
+      </div>
+      <div class="conditions-categories">
+        <div class="reveal">
+          <div class="condition-group-title">Digestive &amp; Metabolic</div>
+          <div class="condition-tags">
+            <span class="condition-tag">Digestive Disorders (IBS, GERD)</span>
+            <span class="condition-tag">Metabolic Syndrome</span>
+            <span class="condition-tag">Obesity &amp; Weight Management</span>
+            <span class="condition-tag">Thyroid Dysfunction</span>
+            <span class="condition-tag">Hormonal Imbalance</span>
+            <span class="condition-tag">Diabetes Support</span>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <div class="condition-group-title">Musculoskeletal &amp; Pain</div>
+          <div class="condition-tags">
+            <span class="condition-tag">Back &amp; Neck Pain</span>
+            <span class="condition-tag">Arthritis &amp; Joint Conditions</span>
+            <span class="condition-tag">Sports Injuries</span>
+            <span class="condition-tag">Post-Surgical Rehabilitation</span>
+            <span class="condition-tag">Neurological Rehabilitation</span>
+            <span class="condition-tag">Fibromyalgia</span>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-2">
+          <div class="condition-group-title">Energy, Mind &amp; Immunity</div>
+          <div class="condition-tags">
+            <span class="condition-tag">Chronic Fatigue &amp; Low Energy</span>
+            <span class="condition-tag">Anxiety &amp; Stress-Related Illness</span>
+            <span class="condition-tag">Sleep Disorders</span>
+            <span class="condition-tag">Autoimmune Conditions</span>
+            <span class="condition-tag">Skin Conditions (Eczema, Psoriasis)</span>
+            <span class="condition-tag">Preventive Health &amp; Longevity</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="section-inner">
+      <div class="testimonials-header">
+        <div class="section-tag reveal">Patient Stories</div>
+        <h2 class="section-title reveal reveal-delay-1">What Patients Say</h2>
+        <p class="section-desc reveal reveal-delay-2">Real experiences from patients who found a new path to health through integrative medicine.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal reveal-delay-1">
+          <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="testimonial-text">"After years of chasing symptoms with different specialists, Dr. Vikram Bhullar was the first to look at the whole picture. Within three months my energy levels and digestion transformed completely."</p>
+          <div class="testimonial-author">Sarah M.</div>
+          <div class="testimonial-detail">Chronic Fatigue &amp; Digestive Issues</div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="testimonial-text">"The rehabilitation programme after my disc surgery was exceptional. Not just physical recovery — the Ayurvedic approach to inflammation made a remarkable difference. Highly recommended."</p>
+          <div class="testimonial-author">James T.</div>
+          <div class="testimonial-detail">Post-Surgical Spinal Rehabilitation</div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-3">
+          <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="testimonial-text">"I came in with severe eczema and anxiety. The nutritional overhaul combined with stress management techniques cleared my skin within 8 weeks. I wish I'd found this practice sooner."</p>
+          <div class="testimonial-author">Priya K.</div>
+          <div class="testimonial-detail">Skin &amp; Anxiety Management</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner">
+      <div class="contact-grid">
+        <div class="reveal-left">
+          <div class="section-tag">Get in Touch</div>
+          <h2 class="section-title">Book Your Consultation</h2>
+          <p class="contact-desc">
+            Ready to begin your journey to whole-person health? Get in touch to schedule an initial consultation. In-person and virtual appointments are available worldwide.
+          </p>
+          <div class="contact-items">
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="contact-item-label">Phone</div>
+                <div class="contact-item-value">+359 89 577 9419</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <div class="contact-item-label">Email</div>
+                <div class="contact-item-value">info@elementalremedies.com</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <div class="contact-item-label">Location</div>
+                <div class="contact-item-value">Sofia, Bulgaria<br/>Virtual appointments available worldwide</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <div class="contact-item-label">Hours</div>
+                <div class="contact-item-value">Mon – Fri: 9am – 6pm<br/>Sat: 9am – 1pm</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form reveal-right">
+          <div class="form-title">Request an Appointment</div>
+          <form id="appointment-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="first-name">First Name</label>
+                <input type="text" id="first-name" placeholder="John" required />
+              </div>
+              <div class="form-group">
+                <label for="last-name">Last Name</label>
+                <input type="text" id="last-name" placeholder="Smith" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="john@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" placeholder="+359 89 577 9419" />
+            </div>
+            <div class="form-group">
+              <label for="service">Area of Interest</label>
+              <select id="service">
+                <option value="">— Select a service —</option>
+                <option>Ayurvedic Medicine</option>
+                <option>Nutrition Therapy</option>
+                <option>Rehabilitation Medicine</option>
+                <option>Integrative Health Consultation</option>
+                <option>Health &amp; Wellness Programme</option>
+                <option>Other / Not sure yet</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Tell us about your health concerns</label>
+              <textarea id="message" placeholder="Please briefly describe your main health concerns or what you'd like to address..."></textarea>
+            </div>
+            <button type="submit" class="form-submit">Send Appointment Request →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIVE ELEMENTS -->
+  <section id="elements">
+    <div class="section-inner">
+      <div class="elements-header reveal">
+        <div class="section-tag">The Foundation of Ayurveda</div>
+        <div class="elements-subtitle">Pancha Mahabhutas — the five great elements that constitute all life</div>
+      </div>
+      <div class="elements-grid">
+        <div class="element-card reveal reveal-delay-1">
+          <div class="element-symbol">🌍</div>
+          <div class="element-name-sanskrit">Prithvi</div>
+          <div class="element-name-en">Earth</div>
+          <div class="element-quality">Stability · Structure · Nourishment</div>
+        </div>
+        <div class="element-card reveal reveal-delay-2">
+          <div class="element-symbol">💧</div>
+          <div class="element-name-sanskrit">Jala</div>
+          <div class="element-name-en">Water</div>
+          <div class="element-quality">Flow · Adaptability · Cohesion</div>
+        </div>
+        <div class="element-card reveal reveal-delay-3">
+          <div class="element-symbol">🔥</div>
+          <div class="element-name-sanskrit">Agni</div>
+          <div class="element-name-en">Fire</div>
+          <div class="element-quality">Transformation · Digestion · Radiance</div>
+        </div>
+        <div class="element-card reveal reveal-delay-4">
+          <div class="element-symbol">🌬️</div>
+          <div class="element-name-sanskrit">Vayu</div>
+          <div class="element-name-en">Air</div>
+          <div class="element-quality">Movement · Breath · Vitality</div>
+        </div>
+        <div class="element-card reveal reveal-delay-4">
+          <div class="element-symbol">✨</div>
+          <div class="element-name-sanskrit">Akasha</div>
+          <div class="element-name-en">Ether</div>
+          <div class="element-quality">Space · Consciousness · Expansion</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">Elemental<span> Remedies</span></div>
+        <div class="footer-tagline">Rooted in the Five Elements · Integrative Medicine · Ayurveda · Nutrition · Rehabilitation</div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#conditions">Conditions</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="footer-copy">© 2026 Elemental Remedies. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // ── Scroll animations via IntersectionObserver
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+
+    // ── Nav scroll shadow
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // ── Form submit feedback
+    document.getElementById('appointment-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = this.querySelector('.form-submit');
+      btn.textContent = '✓ Request Sent — We\'ll be in touch shortly';
+      btn.style.background = '#2a7a5e';
+      btn.disabled = true;
+    });
+
+    // ── Mobile hamburger
+    document.getElementById('hamburger').addEventListener('click', function() {
+      const links = document.querySelector('.nav-links');
+      const isOpen = links.style.display === 'flex';
+      Object.assign(links.style, {
+        display: isOpen ? 'none' : 'flex',
+        flexDirection: 'column',
+        position: 'absolute',
+        top: '70px', left: '0', right: '0',
+        background: '#fff',
+        padding: '1.5rem 6%',
+        borderBottom: '1px solid #eee',
+        gap: '1rem'
+      });
+    });
+  </script>
+</body>
+</html>
